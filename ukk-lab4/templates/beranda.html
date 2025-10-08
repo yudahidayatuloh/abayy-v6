@@ -1,0 +1,93 @@
+{{ template "layout" .}}
+{{ define "main" }}
+
+    <div class="relative inline-block">
+        <img src="" alt="Deskripsi Gambar" class="w-full h-auto">
+        <div class="absolute inset-0 flex items-center justify-center text-white bg-black/30 bg-opacity-50">
+            <p class="text-4xl font-bold">Judul Gambar</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto p-8 gap-5 mt-10">
+        <h1 class="text-4xl font-bold my-10">{{ .Title }}</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 rounded-lg bg-white shadow-lg mt-10 overflow-hidden">
+            <div>
+                <img class="w-full h-full object-cover" src="{{ .Profil.Foto }}" alt="Foto Sekolah">
+            </div>
+            <div class="my-auto px-10 py-8 text-start">
+                <h1 class="font-bold text-3xl lg:text-4xl mb-4">SMK Negeri 4 Tasikmalaya</h1>
+                <p class="text-gray-700">
+                    SMK Negeri 4 Tasikmalaya menghasilkan tamatan yang Cerdas, Akhlak mulia, Kreatif, Aktif, Produktif, 
+                    dengan berlandaskan Iman dan Taqwa (CAKAP BERIMTAQ).
+                </p>
+                <div class="grid grid-cols-3 gap-6 mt-12 text-center">
+                    <div>
+                        <h2 class="font-bold text-4xl mb-2">{{ .JumlahS }} +</h2>
+                        <p class="text-gray-600 text-sm">Siswa Aktif</p>
+                    </div>
+                    <div>
+                            <h2 class="font-bold text-4xl mb-2">{{ .JumlahG }} +</h2>
+                            <p class="text-gray-600 text-sm">Guru Aktif</p>
+                    </div>
+                    <div>
+                        <a href="#Jurusan">
+                            <h2 class="font-bold text-4xl mb-2">{{ .JumlahJ }}</h2>
+                            <p class="text-gray-600 text-sm">Program Keahlian</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h1 class="text-center text-4xl my-8">Berita</h1>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            {{ range .Berita }}
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <img src="{{ .Foto }}" class="w-full h-60 object-cover" alt="{{ .Judul }}">
+                <div class="p-5">
+                    <h2 class="text-xl font-semibold mb-3">{{ .Judul }}</h2>
+                    <p class="text-gray-600 mb-3">{{ index .Desc 0 }}</p>
+                    <a href="/berita?id={{ .ID }}" class="text-blue-500 hover:underline">Baca Selengkapnya →</a>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+
+        <div id="Jurusan" class="pt-10">
+            <h1 class="text-4xl mx-10 mb-6 mt-20">Kompetensi Keahlian</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {{ range .Jurusan }}
+                <div class="grid grid-cols-3 bg-white rounded-lg shadow-md overflow-hidden hover:scale-105 transform transition duration-300">
+                    <div class="flex justify-center items-center my-20">
+                        <img src="{{ .Gambar }}" alt="{{ .NamaJ }}" class="w-20 h-20">
+                    </div>
+                    <div class="p-4 {{ .Warna }} h-full text-white col-span-2">
+                        <div class="my-20">
+                            <h2 class="text-xl font-semibold">{{ .NamaJ }}</h2>
+                            <p class="text-sm">{{ .Desc }}</p>
+                        </div>
+                    </div>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+
+        <h1 class="text-4xl mx-10 mb-6 mt-20">Kompetensi Keahlian</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {{ range $i, $g := .Galeri }}
+                {{ if lt $i 3 }}
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transform transition duration-300">
+                    <img src="{{ $g.Foto }}" alt="{{ $g.Judul }}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-2">{{ $g.Judul }}</h2>
+                    </div>
+                </div>
+                {{ end }}
+            {{ end }}
+            <a href="/galeri" class="text-[#0265af] hover:text-blue-800 font-medium transition3 col-span-3 text-end">Lebih Banyak →</a>
+        </div>
+
+    </div>
+{{ end }}
